@@ -1,4 +1,30 @@
+# Introducción:
+# El matemático griego Herón de Alejandría encontró que dado los tres lados de un
+# triángulo A, B y C, el cuadrado de su área corresponde a la siguiente expresión:
+# S * (S - A) * (S - B) * (S - C)
+# donde S es el semi perímetro que se calcula como la suma de sus lados y luego
+# dividido por dos.
 
+# Consigna: Hacer un programa en assembly de MIPS R2000 que solicite los tres lados A, B, C
+# de un triángulo, enteros estrictamente positivos y calcule el cuadrado del área mediante
+# una subrutina areasq que reciba los parámetros A, B, C y les pase dichos parámetros a
+# una subrutina llamada semip para que calcule el semiperímetro, respetando las convenciones.
+# Cuando semip devuelva S, utiliza la fórmula de Herón para obtener el cuadrado del área y 
+# retórnala al programa principal respetando las convenciones para imprimirlo y repetir la 
+# ejecución al menos que alguno de los tres lados sea 0 (si un lado es 0 no tiene sentido 
+# calcular el área), con lo cual el programa debe finalizar.
+
+# Ejemplo de ejecución:
+# Introduzca A: 10
+# Introduzca B: 12
+# Introduzca C: 20
+# El area cuadrada es: 2079
+# Introduzca A: 5
+# Introduzca B: 4
+# Introduzca C: 7
+# El area cuadrada es: 96
+# Introduzca A: 0
+# Fin de programa
 
 .data
 msje1:		.asciiz "Intruduzca A: "
