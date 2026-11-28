@@ -27,8 +27,8 @@
 # Fin de programa
 
 .data
-msje1:		.asciiz "Intruduzca A: "
-msje2:		.asciiz "Intruduzca B: "
+msje1:		.asciiz "Introduzca A: "
+msje2:		.asciiz "Introduzca B: "
 msje3:		.asciiz "Introduzca C: "
 msje_res:	.asciiz "El area cuadrada es: "
 msje_fin: 	.asciiz	"Fin de programa"
@@ -80,7 +80,7 @@ main:
 	move $a2, $t2		# C
 	
 	# Llamar a areasp
-	jal areasp
+	jal areasq
 	
 	# Capturar el resultado
 	move $t0, $v0
@@ -113,12 +113,12 @@ fin_main:
 	li $v0, 10
 	syscall
 	
-# Subrutina: areasp (no-hoja)
-# Popósito: calcular el cuadrado del área de un triángulo y lo retorna
+# Subrutina: areasq (no-hoja)
+# Propósito: calcular el cuadrado del área de un triángulo y lo retorna
 # Entrada: $a0: lado A ; $a1: lado B ; $a2: lado C
 # Salida: $v0: resultado de la operación
 
-areasp:
+areasq:
 	# Reservar memoria en la pila
 	addi $sp, $sp, -16	# $ra + A + B + C = 4 * 4 = 16
 	sw $ra, 12($sp)		
