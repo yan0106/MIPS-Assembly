@@ -77,6 +77,21 @@ main:
 	# Llamar a dotMat
 	# jal dotMat
 	
+	# Prueba dotVec
+	jal dotVec
+	
+	# Imprimir msje_res
+	la $a0, msje_res
+	li $v0, 4
+	syscall
+	
+	# Preparar argumentos para outMat
+	la $a0, resultado	# $a0: dirección de la matriz resultado
+	lw $a1, orden		# $a1: orden 2
+	
+	# Llamar a outMat para imprimir matriz resultado
+	jal outMat
+	
 	# Salir del programa
 	li $v0, 10
 	syscall
@@ -122,3 +137,33 @@ fin_j:	# Imprime un salto de linea
 fin_i:	# Regresa 
  	jr $ra
  
+# Subrutina: dotVec
+# Propósito: calcula el producto escalar de los vectores fila
+# Entrada: $a0: puntero al vector fila; $a1: orden; $a2: entero escalar; $a3: puntero
+# al vector resultante
+# Salida: ninguna. Guarda el resultado en el vector resultado.
+
+dotVec:
+	move $t0, $a0		# puntero
+	move $t1, $a1		# orden
+	move $t3, $a3		# puntero al vector resultado
+	
+loop:	# condición de corte
+	beqz $t1, fin_loop
+	# leer elemento
+	lw $t4, 0($t0)
+	# producto escalar
+	mul $t5, $t4, $a2	# $t5: elemento * entero escalar
+	# guardar resultado
+	sw $t5, 0($t3)
+	# avanzar puntero
+	addi $t0, $t0, 4
+	# avanzar puntero resultado
+	addi $t3, $t3, 4
+	# restar 1 al contador
+	addi $t1, $t1, -1
+	# repetir
+	j loop
+
+fin_loop:
+	jr $ra
