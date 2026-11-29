@@ -167,8 +167,8 @@ fin_loop:
 	
 # Subrutina: dotMat (no-hoja)
 # Propósito: calcula el producto escalar de la matriz
-# Entrada: $a0: puntero al vector fila; $a1: orden; $a2: entero escalar; $a3: puntero
-# al vector resultante
+# Entrada: $a0: puntero a la matriz ; $a1: orden; $a2: entero escalar; $a3: puntero
+# a la matriz resultante
 # Salida: ninguna
 
 dotMat:
