@@ -75,10 +75,7 @@ main:
 	la $a3, resultado	# $a3: puntero a la matriz resultado
 	
 	# Llamar a dotMat
-	# jal dotMat
-	
-	# Prueba dotVec
-	jal dotVec
+	jal dotMat
 	
 	# Imprimir msje_res
 	la $a0, msje_res
@@ -101,7 +98,7 @@ main:
 # Entrada: $a0: puntero a la matriz (dirección base); $a1: orden de la matriz
  	 	
 outMat:	
-	move $t0, $a0		# copia la dirección base
+	move $t0, $a0		# copia la dirección base de la matriz
 	move $t1, $a1		# copia el nro de orden
 	
 loop_i: beqz $t1, fin_i		# si orden = 0, leyó todo, salta a fin_i
@@ -137,7 +134,7 @@ fin_j:	# Imprime un salto de linea
 fin_i:	# Regresa 
  	jr $ra
  
-# Subrutina: dotVec
+# Subrutina: dotVec (hoja)
 # Propósito: calcula el producto escalar de los vectores fila
 # Entrada: $a0: puntero al vector fila; $a1: orden; $a2: entero escalar; $a3: puntero
 # al vector resultante
@@ -167,3 +164,57 @@ loop:	# condición de corte
 
 fin_loop:
 	jr $ra
+	
+# Subrutina: dotMat (no-hoja)
+# Propósito: calcula el producto escalar de la matriz
+# Entrada: $a0: puntero al vector fila; $a1: orden; $a2: entero escalar; $a3: puntero
+# al vector resultante
+# Salida: ninguna
+
+dotMat:
+	# Reservar memoria stack
+	addi $sp, $sp, -24	# 6 * 4 = 24 bytes
+	sw $ra,	0($sp)
+	sw $s0, 4($sp)
+	sw $s1, 8($sp)
+	sw $s2, 12($sp)
+	sw $s3, 16($sp)
+	sw $s4, 20($sp)
+	
+	# mover a registros seguros
+	move $s0, $a0		# puntero
+	move $s1, $a1		# contador filas
+	move $s2, $a2		# entero escalar
+	move $s3, $a3		# puntero al vector resultado
+	move $s4, $a1		# orden original
+	
+loop_dm:
+	# Condición de corte
+	beqz $s1, fin_loop_dm
+	# Cargar argumentos para dotVec
+	move $a0, $s0		# puntero
+	move $a1, $s4		# orden original
+	move $a2, $s2		# entero escalar
+	move $a3, $s3		# puntero al vec resultado
+	jal dotVec
+	# Restar 1 al contador de filas
+	addi $s1, $s1, -1
+	# Avanzar el puntero de la matriz
+	mul $t1, $s4, 4		# $t1 = orden * 4 bytes = 8
+	add $s0, $s0, $t1	# $s0 avanza 8 bytes
+	# Avanzar el puntero del resultado
+	add $s3, $s3, $t1	# $s3 avanza 8 bytes
+	j loop_dm
+	
+fin_loop_dm:	
+	# Devolver memoria
+	lw $s4, 20($sp)
+	lw $s3, 16($sp)
+	lw $s2, 12($sp)
+	lw $s1, 8($sp)
+	lw $s0, 4($sp)
+	lw $ra,	0($sp)
+	addi $sp, $sp, 24
+	jr $ra
+	
+	
