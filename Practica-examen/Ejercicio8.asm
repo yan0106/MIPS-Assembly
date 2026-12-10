@@ -43,16 +43,94 @@
 # Fin de programa
 
 .data
+msje_N:		.asciiz "Introduzca N: "
+msje_K:		.asciiz "Introduzca K: "
+msje_C:		.asciiz "El combinatorio es: "
+msje_error:	.asciiz "Error: K no puede ser mayor que N"
+msje_fin:	.asciiz "Fin de programa"
+salto:		.asciiz "\n"
 
 .text
 main:
-	li $a0, 5
-	li $a1, 2
-
-	jal comb	
+	# solicitar N
+	la $a0, msje_N
+	li $v0, 4
+	syscall
 	
+	# leer N
+	li $v0, 5
+	syscall
+	move $t0, $v0
+	
+	# validar N < 0
+	bltz $t0, fin_main
+	
+	# solicitar K
+	la $a0, msje_K
+	li $v0, 4
+	syscall
+	
+	# leer K
+	li $v0, 5
+	syscall
+	move $t1, $v0
+
+	# validar K < 0
+	bltz $t1, fin_main
+
+	# validar K > N
+	blt $t0, $t1, error	
+
+	# cargar argumentos
+	move $a0, $t0
+	move $a1, $t1
+
+	# llamar a comb
+	jal comb
+	
+	# resguardar resultado
+	move $t2, $v0
+	
+	# imprimir msje_C
+	la $a0, msje_C
+	li $v0, 4
+	syscall
+	
+	# imprimir resultado
+	move $a0, $t2
+	li $v0, 1
+	syscall
+	
+	# imprimir salto
+	la $a0, salto
+	li $v0, 4
+	syscall
+	
+	# repetir
+	j main	
+	
+error:
+	la $a0, msje_error
+	li $v0, 4
+	syscall
+	# imprimir salto
+	la $a0, salto
+	li $v0, 4
+	syscall
+	# volver a main
+	j main	
+	
+fin_main:
+	# imprimir msje_fin
+	la $a0, msje_fin
+	li $v0, 4
+	syscall
+		
+	# salir			
 	li $v0, 10
 	syscall
+	
+# Subrutina: comb	
 comb:
 	# stack
 	addi $sp, $sp, -16 	# $ra + N + K + variable = 4 x 4 = 16
@@ -67,7 +145,7 @@ comb:
 	
 	# (k == 0 || k == n)
 	beqz $s1, return1
-	beq $s0, $s1 return1
+	beq $s0, $s1, return1
 	# comb(n - 1, k - 1)
 	addi $a0, $a0, -1	
 	addi $a1, $a1, -1	
