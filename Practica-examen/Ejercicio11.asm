@@ -42,9 +42,6 @@ salto:		.asciiz "\n"
 
 .text
 main:
-	# li $a0, 1
-	# li $a1, 30
-	
 	# solicitar P1
 	la $a0, P1
 	li $v0, 4
@@ -152,7 +149,7 @@ is_perfect:
 	li $t2, 0		# sumador de divisores
 bucle:	
 	beqz $t0, fin_bucle	# si $t0 llega a 0, terminó de probar
-	div $a0, $t0		# n / d, ej. 6/5
+	div $a0, $t0		# n / d
 	mfhi $t1		# $t1: resto
 	bnez $t1, siguiente	# si el resto no es 0, sigue con otro
 	add $t2, $t2, $t0	# $t2: $t2 + d
