@@ -15,6 +15,11 @@ main:
 	li $v0, 10
 	syscall
 
+# Subrutina: sumador (hoja)
+# Propósito: suma los enteros de A a B inclusive
+# Entrada: $a0: A ; $a1: B
+# Salida: $v0: resultado
+
 sumador:
 	# va de A a B inclusive
 	# $a0: i
